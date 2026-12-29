@@ -1,0 +1,110 @@
+/* ============================================
+   TYPOGRAPHY.CSS — Styles de texte
+   ============================================ */
+
+/* Chargement des polices (Google Fonts) */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@400;600&display=swap');
+
+body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    font-weight: 400;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    letter-spacing: 0.01em;
+}
+
+/* Titres */
+h1, h2, h3, h4, h5, h6,
+.title {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+    color: var(--color-text);
+}
+
+h1, .title-xl {
+    font-size: var(--text-4xl);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+}
+
+h2, .title-lg {
+    font-size: var(--text-3xl);
+    font-weight: 400;
+}
+
+h3, .title-md {
+    font-size: var(--text-2xl);
+}
+
+h4, .title-sm {
+    font-size: var(--text-xl);
+}
+
+/* Paragraphe */
+p {
+    font-size: var(--text-base);
+    line-height: 1.75;
+    color: var(--color-text);
+}
+
+/* Texte secondaire */
+.text-muted {
+    color: var(--color-text-muted);
+}
+
+.text-subtle {
+    color: var(--color-text-subtle);
+}
+
+/* Petites étiquettes / caps */
+.eyebrow,
+.label {
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-highlight);
+}
+
+/* Texte manuscrit / signature */
+.script {
+    font-family: var(--font-script);
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+/* Citations */
+.quote {
+    font-family: var(--font-serif);
+    font-size: var(--text-xl);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--color-text);
+}
+
+/* Emphase */
+strong, .strong {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+em, .em {
+    font-style: italic;
+}
+
+/* Lien */
+.link {
+    color: var(--color-highlight);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--duration-fast) var(--ease-soft);
+}
+
+.link:hover,
+.link:focus-visible {
+    border-bottom-color: var(--color-highlight);
+}

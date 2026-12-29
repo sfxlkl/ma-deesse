@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma Déesse — La Lettre</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/typography.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/letter.css">
+</head>
+<body data-page="letter">
+    <div class="chapter-progress"><div class="chapter-progress-bar"></div></div>
+    <nav class="page-nav">
+        <a href="memories.html" class="nav-link">← Souvenirs</a>
+        <a href="messages.html" class="nav-link">Messages →</a>
+    </nav>
+
+    <div class="letter-scene">
+        <div class="envelope" id="envelope">
+            <div class="envelope-back"></div>
+            <div class="envelope-letter">
+                <div class="letter-paper">
+                    <h2 class="letter-title" id="letterTitle">MA CHÈRE DÉESSE,</h2>
+                    <p class="letter-date" id="letterDate"></p>
+                    <div class="letter-text" id="letterText"></div>
+                    <div class="letter-signature script" id="letterSignature">Ton amoureux.</div>
+                </div>
+            </div>
+            <div class="envelope-front"></div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-seal">❤</div>
+        </div>
+
+        <p class="envelope-hint" id="envelopeHint">Clique sur l'enveloppe pour l'ouvrir</p>
+
+        <div class="letter-actions" id="letterActions">
+            <a href="messages.html" class="btn btn-primary">CONTINUER →</a>
+        </div>
+    </div>
+
+    <script src="data/content.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/letter.js"></script>
+</body>
+</html>

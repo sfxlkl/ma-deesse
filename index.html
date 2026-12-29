@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma Déesse — L'Art de t'aimer</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/typography.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/discovery.css">
+</head>
+<body data-page="home">
+    <div class="gift-stage page">
+        <div class="gift-scene">
+            <p class="eyebrow anim-fade" id="homeEyebrow">MA DÉESSE</p>
+            <h1 class="title-xl anim-fade-up delay-1">L'Art de t'aimer</h1>
+            <div class="divider anim-fade delay-2"></div>
+            <p class="subtitle anim-fade-up delay-3" id="homeSubtitle">J'ai quelque chose à te montrer...</p>
+
+            <div class="gift-box-wrap anim-scale delay-4" id="giftBox">
+                <div class="gift-box">
+                    <div class="gift-lid"></div>
+                    <div class="gift-ribbon-v"></div>
+                    <div class="gift-ribbon-h"></div>
+                    <div class="gift-bow"></div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary anim-fade-up delay-5" id="btnOpenGift">
+                OUVRIR TON CADEAU
+            </button>
+        </div>
+    </div>
+
+    <script src="data/content.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/navigation.js"></script>
+    <script>
+        document.getElementById('btnOpenGift').addEventListener('click', () => {
+            const box = document.getElementById('giftBox');
+            box.classList.add('is-opening');
+            document.body.classList.add('fade-out');
+            setTimeout(() => {
+                window.location.href = 'discovery.html';
+            }, 1600);
+        });
+        // Remplir les textes depuis CONTENT si dispo
+        if (typeof CONTENT !== 'undefined') {
+            document.getElementById('homeEyebrow').textContent = CONTENT.home.title;
+            document.getElementById('homeSubtitle').textContent = CONTENT.home.subtitle;
+            document.getElementById('btnOpenGift').textContent = CONTENT.home.button;
+        }
+    </script>
+</body>
+</html>

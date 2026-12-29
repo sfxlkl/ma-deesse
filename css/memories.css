@@ -1,0 +1,223 @@
+/* ============================================
+   MEMORIES.CSS — Galerie + Lightbox
+   Cadrage harmonieux, proportions respectées
+   ============================================ */
+
+.gallery-container {
+    padding: var(--space-6) var(--space-5) var(--space-9);
+    max-width: var(--container-max);
+    margin: 0 auto;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--space-4);
+    grid-auto-flow: dense;
+}
+
+.gallery-item {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--color-black-secondary);
+    border: 1px solid rgba(197, 164, 109, 0.18);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    transition:
+        transform var(--duration-base) var(--ease-out),
+        box-shadow var(--duration-base) var(--ease-out),
+        border-color var(--duration-base) var(--ease-out);
+}
+
+/* Variantes de proportions pour un rendu éditorial */
+.gallery-item:nth-child(3n) {
+    aspect-ratio: 4 / 5;
+}
+
+.gallery-item:nth-child(5n) {
+    aspect-ratio: 5 / 4;
+}
+
+.gallery-item:hover {
+    transform: translateY(-4px);
+    border-color: rgba(197, 164, 109, 0.45);
+    box-shadow: var(--glow-red), var(--shadow-deep);
+    z-index: 1;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
+    transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.06);
+}
+
+/* Placeholder image manquante */
+.gallery-item.image-missing::before {
+    content: '📷';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    opacity: 0.3;
+}
+
+/* Légende en bas de la vignette */
+.gallery-item figcaption {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: var(--space-6) var(--space-4) var(--space-4);
+    background: linear-gradient(to top, rgba(8, 8, 8, 0.95) 0%, rgba(8, 8, 8, 0.6) 60%, transparent 100%);
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    color: var(--color-ivory);
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+        opacity var(--duration-base) var(--ease-out),
+        transform var(--duration-base) var(--ease-out);
+    pointer-events: none;
+}
+
+.gallery-item:hover figcaption,
+.gallery-item:focus-within figcaption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.gallery-caption {
+    display: block;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-sm);
+    line-height: 1.4;
+}
+
+.gallery-date {
+    display: block;
+    color: var(--color-highlight);
+    margin-top: 2px;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+/* ---------- LIGHTBOX ---------- */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 8, 8, 0.96);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: var(--z-modal);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-6);
+}
+
+.lightbox.is-open {
+    display: flex;
+    animation: fadeIn var(--duration-base) var(--ease-out);
+}
+
+.lightbox-img {
+    max-width: 90vw;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-deep), var(--glow-red);
+    border: 1px solid rgba(197, 164, 109, 0.25);
+}
+
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+    position: absolute;
+    color: var(--color-ivory);
+    font-size: 1.5rem;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(17, 17, 17, 0.85);
+    border: 1px solid rgba(197, 164, 109, 0.25);
+    border-radius: var(--radius-full);
+    transition:
+        background var(--duration-fast) var(--ease-soft),
+        color var(--duration-fast) var(--ease-soft),
+        border-color var(--duration-fast) var(--ease-soft);
+}
+
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover {
+    background: var(--color-bordeaux);
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+}
+
+.lightbox-close { top: var(--space-4); right: var(--space-4); }
+.lightbox-prev  { left: var(--space-4); top: 50%; transform: translateY(-50%); }
+.lightbox-next  { right: var(--space-4); top: 50%; transform: translateY(-50%); }
+
+.lightbox-caption {
+    position: absolute;
+    bottom: var(--space-5);
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--color-ivory);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-lg);
+    text-align: center;
+    max-width: 80%;
+    padding: var(--space-2) var(--space-4);
+    background: rgba(8, 8, 8, 0.6);
+    border-radius: var(--radius-sm);
+}
+
+/* ---------- RESPONSIVE MOBILE ---------- */
+@media (max-width: 768px) {
+    .gallery-container {
+        padding: var(--space-5) var(--space-4) var(--space-8);
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-3);
+    }
+
+    .gallery-item figcaption {
+        opacity: 1;
+        transform: none;
+        padding: var(--space-5) var(--space-3) var(--space-3);
+    }
+
+    .lightbox-close,
+    .lightbox-prev,
+    .lightbox-next {
+        width: 42px;
+        height: 42px;
+        font-size: 1.25rem;
+    }
+
+    .lightbox-caption {
+        font-size: var(--text-base);
+        bottom: var(--space-4);
+    }
+}

@@ -1,0 +1,191 @@
+/* ============================================
+   ANIMATIONS.CSS — Keyframes & classes utilitaires
+   ============================================ */
+
+/* ---------- KEYFRAMES ---------- */
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-32px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(32px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        box-shadow: 0 0 30px rgba(179, 19, 43, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 60px rgba(179, 19, 43, 0.5);
+    }
+}
+
+@keyframes floatSlow {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% center;
+    }
+    100% {
+        background-position: 200% center;
+    }
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    15%       { transform: scale(1.12); }
+    30%       { transform: scale(1); }
+    45%       { transform: scale(1.06); }
+    60%       { transform: scale(1); }
+}
+
+/* ---------- CLASSES UTILITAIRES ---------- */
+
+.anim-fade {
+    opacity: 0;
+    animation: fadeIn var(--duration-slow) var(--ease-out) forwards;
+}
+
+.anim-fade-up {
+    opacity: 0;
+    animation: fadeInUp var(--duration-slow) var(--ease-out) forwards;
+}
+
+.anim-fade-down {
+    opacity: 0;
+    animation: fadeInDown var(--duration-slow) var(--ease-out) forwards;
+}
+
+.anim-scale {
+    opacity: 0;
+    animation: fadeInScale var(--duration-slow) var(--ease-out) forwards;
+}
+
+.anim-slide-left {
+    opacity: 0;
+    animation: slideInLeft var(--duration-slow) var(--ease-out) forwards;
+}
+
+.anim-slide-right {
+    opacity: 0;
+    animation: slideInRight var(--duration-slow) var(--ease-out) forwards;
+}
+
+/* Délais en cascade */
+.delay-1 { animation-delay: 0.15s; }
+.delay-2 { animation-delay: 0.30s; }
+.delay-3 { animation-delay: 0.45s; }
+.delay-4 { animation-delay: 0.60s; }
+.delay-5 { animation-delay: 0.75s; }
+.delay-6 { animation-delay: 0.90s; }
+.delay-7 { animation-delay: 1.05s; }
+.delay-8 { animation-delay: 1.20s; }
+
+/* Effets continus */
+.pulse {
+    animation: glowPulse 3s var(--ease-in-out) infinite;
+}
+
+.float {
+    animation: floatSlow 4s var(--ease-in-out) infinite;
+}
+
+.heartbeat {
+    animation: heartBeat 2s var(--ease-in-out) infinite;
+}
+
+/* Révélation au scroll (piloté par JS via Intersection Observer) */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity var(--duration-slow) var(--ease-out),
+        transform var(--duration-slow) var(--ease-out);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---------- RÉDUCTION DES MOUVEMENTS ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .anim-fade,
+    .anim-fade-up,
+    .anim-fade-down,
+    .anim-scale,
+    .anim-slide-left,
+    .anim-slide-right,
+    .pulse,
+    .float,
+    .heartbeat {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}

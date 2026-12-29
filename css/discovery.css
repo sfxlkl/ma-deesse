@@ -1,0 +1,112 @@
+/* PAGE D'ACCUEIL — Boîte cadeau */
+.gift-stage {
+    text-align: center;
+}
+
+.gift-scene {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.subtitle {
+    font-family: var(--font-serif);
+    font-size: var(--text-lg);
+    font-style: italic;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-7);
+}
+
+.gift-box-wrap {
+    margin: var(--space-7) auto;
+    perspective: 1000px;
+}
+
+.gift-box {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto;
+    position: relative;
+    background: linear-gradient(145deg, var(--color-black-secondary), var(--color-black-deep));
+    border: 1px solid rgba(197, 164, 109, 0.3);
+    border-radius: var(--radius-md);
+    box-shadow: var(--glow-red), var(--shadow-deep);
+    animation: floatSlow 4s var(--ease-in-out) infinite;
+}
+
+.gift-lid {
+    position: absolute;
+    top: -18px;
+    left: -8px;
+    right: -8px;
+    height: 36px;
+    background: linear-gradient(145deg, var(--color-bordeaux), var(--color-red-dark));
+    border-radius: var(--radius-sm);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    transition: transform var(--duration-cinematic) var(--ease-out);
+}
+
+.gift-ribbon-v {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 16px;
+    transform: translateX(-50%);
+    background: linear-gradient(to bottom, var(--color-gold), var(--color-bordeaux));
+}
+
+.gift-ribbon-h {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 16px;
+    transform: translateY(-50%);
+    background: linear-gradient(to right, var(--color-gold), var(--color-bordeaux));
+}
+
+.gift-bow {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 30px;
+    background: radial-gradient(ellipse at center, var(--color-gold), var(--color-bordeaux));
+    border-radius: 50%;
+    box-shadow: var(--glow-gold);
+}
+
+.gift-box.is-opening .gift-lid {
+    transform: translateY(-80px) rotate(-8deg);
+}
+
+.gift-box.is-opening {
+    animation: glowPulse 1.2s var(--ease-in-out) infinite;
+}
+
+body.fade-out {
+    animation: fadeOut var(--duration-cinematic) var(--ease-out) forwards;
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; }
+}
+
+/* PAGE DISCOVERY (transition) */
+.chapter-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: rgba(244, 235, 221, 0.06);
+    z-index: calc(var(--z-nav) + 1);
+}
+
+.chapter-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(to right, var(--color-bordeaux), var(--color-gold));
+    transition: width var(--duration-slow) var(--ease-out);
+}

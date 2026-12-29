@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma Déesse — La Surprise</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/typography.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/surprise.css">
+</head>
+<body data-page="surprise">
+    <div class="chapter-progress"><div class="chapter-progress-bar"></div></div>
+    <nav class="page-nav">
+        <a href="messages.html" class="nav-link">← Messages</a>
+        <a href="index.html" class="nav-link">Accueil</a>
+    </nav>
+
+    <main class="surprise-stage page">
+
+        <!-- TITRE -->
+        <div class="surprise-intro anim-fade-up">
+            <p class="eyebrow">UNE DERNIÈRE CHOSE…</p>
+            <h1 class="title-lg">Une lettre pour toi.</h1>
+            <p class="subtitle">Clique sur l'enveloppe pour l'ouvrir.</p>
+        </div>
+
+        <!-- SCÈNE : ENVELOPPE + CARTE + PHOTO + LETTRE PLIÉE + SCEAU -->
+        <div class="envelope-scene" id="envelopeScene">
+
+            <!-- La carte qui dépasse -->
+            <div class="card-peek" id="cardPeek">
+                <div class="card-peek-content">
+                    <p class="eyebrow">POUR TOI</p>
+                    <p class="card-peek-line script">Avec tout mon amour.</p>
+                </div>
+            </div>
+
+            <!-- La photo personnelle -->
+            <div class="photo-peek" id="photoPeek">
+                <img src="images/cover/letter-photo.jpeg" alt="Notre photo"
+                     onerror="this.style.display='none'; this.parentElement.classList.add('image-missing');">
+            </div>
+
+            <!-- Le corps de l'enveloppe -->
+            <div class="env-body">
+                <div class="env-flap"></div>
+                <div class="env-pocket"></div>
+                <div class="env-fold env-fold-left"></div>
+                <div class="env-fold env-fold-right"></div>
+                <div class="env-fold env-fold-bottom"></div>
+            </div>
+
+            <!-- Le sceau de cire -->
+            <div class="wax-seal" id="waxSeal" role="button" tabindex="0" aria-label="Brise le sceau">
+                <div class="wax-seal-inner">❤</div>
+            </div>
+
+            <!-- La lettre pliée (cachée puis révélée) -->
+            <div class="folded-letter" id="foldedLetter">
+                <div class="folded-letter-inner">
+                    <h2 class="folded-title">MA DÉESSE,</h2>
+                    <p class="folded-text">Si tu lis ces mots, c'est que le sceau est brisé.</p>
+                    <p class="folded-text">Il y a des choses qui ne se disent pas à voix haute. Celles-ci sont pour toi.</p>
+                    <p class="folded-text">Merci d'être là. Merci d'être toi.</p>
+                    <p class="folded-sign script">— Pierre Harlens</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- MESSAGES FINAUX (apparaissent après ouverture) -->
+        <div class="surprise-final" id="surpriseFinal">
+            <div class="surprise-heart heartbeat">❤</div>
+            <p class="quote" id="surpriseQuote1"></p>
+            <p class="quote" id="surpriseQuote2"></p>
+            <div class="divider"></div>
+            <h2 class="title-lg" id="surpriseFinalLine"></h2>
+            <p class="eyebrow" id="surpriseSub"></p>
+            <div class="surprise-final-btn">
+                <a href="index.html" class="btn btn-primary">REVENIR AU DÉBUT</a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="data/content.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/surprise.js"></script>
+</body>
+</html>

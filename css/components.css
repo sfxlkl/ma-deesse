@@ -1,0 +1,218 @@
+/* ============================================
+   COMPONENTS.CSS — Briques réutilisables
+   ============================================ */
+
+/* ---------- BOUTONS ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-6);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-ivory);
+    background: transparent;
+    border: 1px solid var(--color-gold);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition:
+        background-color var(--duration-base) var(--ease-out),
+        color var(--duration-base) var(--ease-out),
+        border-color var(--duration-base) var(--ease-out),
+        box-shadow var(--duration-base) var(--ease-out),
+        transform var(--duration-fast) var(--ease-out);
+    position: relative;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 48px;
+}
+
+.btn:hover,
+.btn:focus-visible {
+    background-color: var(--color-gold);
+    color: var(--color-black-deep);
+    box-shadow: var(--glow-gold);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* Bouton principal (rouge bordeaux) */
+.btn-primary {
+    background-color: var(--color-bordeaux);
+    border-color: var(--color-bordeaux);
+    color: var(--color-ivory);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+    background-color: var(--color-red-bright);
+    border-color: var(--color-red-bright);
+    box-shadow: var(--glow-red);
+    color: var(--color-ivory);
+}
+
+/* Bouton discret (texte seul) */
+.btn-ghost {
+    border-color: transparent;
+    color: var(--color-text-muted);
+    padding: var(--space-3) var(--space-4);
+}
+
+.btn-ghost:hover,
+.btn-ghost:focus-visible {
+    background-color: transparent;
+    color: var(--color-highlight);
+    box-shadow: none;
+}
+
+/* ---------- NAVIGATION ENTRE PAGES ---------- */
+.page-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: var(--z-nav);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-4) var(--space-5);
+    pointer-events: none;
+    background: linear-gradient(
+        to bottom,
+        rgba(8, 8, 8, 0.85) 0%,
+        rgba(8, 8, 8, 0) 100%
+    );
+}
+
+.page-nav .nav-link {
+    pointer-events: auto;
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    transition: color var(--duration-base) var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.page-nav .nav-link:hover,
+.page-nav .nav-link:focus-visible {
+    color: var(--color-highlight);
+}
+
+/* ---------- BARRE DE PROGRESSION ---------- */
+.progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: calc(var(--z-nav) + 1);
+    background-color: rgba(244, 235, 221, 0.06);
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(
+        to right,
+        var(--color-bordeaux),
+        var(--color-red-bright),
+        var(--color-gold)
+    );
+    transition: width var(--duration-slow) var(--ease-out);
+}
+
+/* ---------- CARTE ---------- */
+.card {
+    background: rgba(17, 17, 17, 0.6);
+    border: 1px solid rgba(197, 164, 109, 0.12);
+    border-radius: var(--radius-md);
+    padding: var(--space-6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition:
+        border-color var(--duration-base) var(--ease-out),
+        box-shadow var(--duration-base) var(--ease-out),
+        transform var(--duration-base) var(--ease-out);
+}
+
+.card:hover {
+    border-color: rgba(197, 164, 109, 0.3);
+    box-shadow: var(--shadow-deep);
+}
+
+/* ---------- EN-TÊTE DE PAGE ---------- */
+.page-header {
+    text-align: center;
+    padding: var(--space-8) var(--space-4) var(--space-6);
+    position: relative;
+    z-index: var(--z-base);
+}
+
+.page-header .page-title {
+    font-family: var(--font-serif);
+    font-size: var(--text-3xl);
+    font-weight: 400;
+    color: var(--color-ivory);
+    letter-spacing: 0.03em;
+    margin-bottom: var(--space-3);
+}
+
+.page-header .page-subtitle {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    letter-spacing: 0.08em;
+}
+
+/* ---------- ÉTAPE / NUMÉRO ---------- */
+.step-number {
+    font-family: var(--font-serif);
+    font-size: var(--text-sm);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--color-highlight);
+    font-weight: 500;
+}
+
+/* ---------- DIVIDER ---------- */
+.divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--color-gold),
+        transparent
+    );
+    margin: var(--space-5) auto;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+    .btn {
+        padding: var(--space-3) var(--space-5);
+        font-size: var(--text-xs);
+    }
+
+    .page-nav {
+        padding: var(--space-3) var(--space-4);
+    }
+
+    .card {
+        padding: var(--space-5);
+    }
+
+    .page-header {
+        padding: var(--space-7) var(--space-4) var(--space-5);
+    }
+}

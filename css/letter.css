@@ -1,0 +1,161 @@
+/* LETTRE */
+.letter-scene {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-9) var(--space-4) var(--space-7);
+}
+
+.envelope {
+    position: relative;
+    width: min(90vw, 500px);
+    aspect-ratio: 4 / 3;
+    cursor: pointer;
+    perspective: 1200px;
+    margin-bottom: var(--space-5);
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: var(--color-black-secondary);
+    border: 1px solid rgba(197, 164, 109, 0.3);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-deep);
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, var(--color-bordeaux), var(--color-red-dark));
+    clip-path: polygon(0 40%, 50% 100%, 100% 40%, 100% 100%, 0 100%);
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    z-index: 2;
+    transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 55%;
+    background: linear-gradient(145deg, var(--color-red-bright), var(--color-bordeaux));
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform var(--duration-slow) var(--ease-out);
+    z-index: 3;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.envelope-seal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    background: radial-gradient(circle at 30% 30%, var(--color-red-bright), var(--color-bordeaux));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-gold);
+    font-size: 1.2rem;
+    box-shadow: 0 0 20px rgba(179, 19, 43, 0.6);
+    z-index: 4;
+    transition: opacity var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out);
+}
+
+.envelope-letter {
+    position: absolute;
+    inset: 8% 8% 8% 8%;
+    z-index: 1;
+    transition: transform var(--duration-cinematic) var(--ease-out);
+    transform: translateY(20%);
+    opacity: 0;
+}
+
+.envelope.is-open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.is-open .envelope-seal {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+}
+
+.envelope.is-open .envelope-letter {
+    transform: translateY(-30%);
+    opacity: 1;
+    z-index: 5;
+}
+
+.letter-paper {
+    background: var(--color-ivory);
+    color: #2a1f1f;
+    padding: var(--space-6);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-deep);
+    min-height: 100%;
+    overflow-y: auto;
+    max-height: 70vh;
+    font-family: var(--font-serif);
+    line-height: 1.75;
+}
+
+.letter-title {
+    font-size: var(--text-xl);
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-4);
+    color: var(--color-bordeaux);
+}
+
+.letter-date {
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    color: #6b5a4a;
+    letter-spacing: 0.15em;
+    margin-bottom: var(--space-4);
+}
+
+.letter-text p {
+    margin-bottom: var(--space-4);
+    font-size: var(--text-base);
+    color: #2a1f1f;
+}
+
+.letter-signature {
+    margin-top: var(--space-5);
+    text-align: right;
+    font-size: var(--text-xl);
+    color: var(--color-bordeaux);
+}
+
+.envelope-hint {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    letter-spacing: 0.1em;
+    text-align: center;
+    margin-top: var(--space-3);
+}
+
+.letter-actions {
+    margin-top: var(--space-6);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out);
+    pointer-events: none;
+}
+
+.letter-actions.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+@media (max-width: 768px) {
+    .envelope { width: 92vw; }
+    .letter-paper { padding: var(--space-5); }
+}
